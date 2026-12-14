@@ -1249,5 +1249,32 @@ var btn=f.querySelector('.send');btn.disabled=true;
 fetch(U,{method:'POST',mode:'no-cors',body:body}).then(function(){msg.textContent=m.ok;f.reset();method='';f.querySelectorAll('.opts button').forEach(function(x){x.classList.remove('on')})}).catch(function(){msg.textContent=m.er}).then(function(){btn.disabled=false})});
 })();
 </script>
+<script>
+(function(){
+var K='vr-news-seen';
+var T={es:{eb:'Hot off the press',nw:'Novedad',go:'Ver las novedades',x:'Cerrar'},en:{eb:'Hot off the press',nw:'New',go:'See the news',x:'Close'}};
+var list=[];try{list=JSON.parse(document.getElementById('updates-data').textContent)}catch(e){}
+if(!list.length)return;
+var top=list.slice().sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:0})[0];
+var key=top.date+'|'+top.en.t;
+var seen='';try{seen=localStorage.getItem(K)||''}catch(e){}
+if(seen===key)return;
+function L(){return document.documentElement.lang==='en'?'en':'es'}
+var o=document.createElement('div');o.id='newspop';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-labelledby','np-t');
+o.innerHTML='<div class="np-card"><div class="np-sticker" id="np-new"></div><button type="button" class="np-x" id="np-x">&times;</button><p class="np-eb" id="np-eb"></p><h2 id="np-t"></h2><p class="np-b" id="np-b"></p><button type="button" class="btn np-go" id="np-go"></button></div>';
+var s=document.createElement('style');s.textContent='#newspop{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:22px;background:rgba(40,10,20,.62);opacity:0;transition:opacity .25s}#newspop.on{opacity:1}#newspop .np-card{position:relative;background:var(--cream);border-radius:26px;padding:40px 26px 28px;max-width:400px;width:100%;text-align:center;box-shadow:0 18px 40px rgba(0,0,0,.4);transform:translateY(14px) rotate(-1deg);transition:transform .3s}#newspop.on .np-card{transform:none}#newspop .np-card:before{content:"";position:absolute;inset:8px;border:1.6px solid var(--ink);border-radius:19px;pointer-events:none}#newspop .np-eb{font-family:var(--script);font-size:34px;color:var(--ink);line-height:1;margin:0 0 6px}#newspop h2{font-family:var(--head);font-weight:700;font-size:34px;line-height:1.05;color:var(--ink);margin:0 0 10px}#newspop .np-b{font-family:var(--body);font-size:15px;line-height:1.5;color:var(--ink);margin:0 0 18px}#newspop .np-go{display:inline-block}#newspop .np-sticker{position:absolute;right:-8px;top:-14px;background:var(--butter);color:var(--ink);border:2.5px solid var(--ink);border-radius:999px;padding:3px 16px;font-family:var(--head);font-weight:700;font-size:20px;transform:rotate(8deg);box-shadow:0 3px 0 rgba(63,18,32,.35)}#newspop .np-x{position:absolute;left:14px;top:12px;width:32px;height:32px;border-radius:50%;border:2px solid var(--ink);background:var(--cream);color:var(--ink);font-size:20px;line-height:1;cursor:pointer;padding:0}';
+document.head.appendChild(s);
+function paint(){var t=T[L()],c=top[L()]||top.en;o.querySelector('#np-eb').textContent=t.eb;o.querySelector('#np-new').textContent=t.nw;o.querySelector('#np-t').textContent=c.t;o.querySelector('#np-b').textContent=c.b;o.querySelector('#np-go').textContent=t.go;o.querySelector('#np-x').setAttribute('aria-label',t.x)}
+paint();new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+var prev=null;
+function close(){try{localStorage.setItem(K,key)}catch(e){}o.classList.remove('on');setTimeout(function(){o.remove()},300);document.removeEventListener('keydown',kd);if(prev&&prev.focus)try{prev.focus()}catch(e){}}
+function kd(e){if(e.key==='Escape')close()}
+function go(){close();if(location.hash!=='#home'){location.hash='#home'}setTimeout(function(){var n=document.getElementById('news');if(n)n.scrollIntoView({behavior:'smooth',block:'start'})},350)}
+o.addEventListener('click',function(e){if(e.target===o)close()});
+o.querySelector('#np-go').addEventListener('click',go);
+o.querySelector('#np-x').addEventListener('click',close);
+setTimeout(function(){prev=document.activeElement;document.body.appendChild(o);requestAnimationFrame(function(){o.classList.add('on');o.querySelector('#np-go').focus()});document.addEventListener('keydown',kd)},900);
+})();
+</script>
 </body>
 </html>
