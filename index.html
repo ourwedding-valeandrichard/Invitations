@@ -403,6 +403,36 @@ main[hidden]{display:none}
 @media (min-width:900px){.deco{display:block}}
 .deco{display:none;position:fixed;z-index:1;pointer-events:none}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.spin{animation:none}}
+
+#pago{background:var(--pink)}
+#pago .tag{font-family:var(--script);font-weight:400;font-size:38px;color:var(--ink);line-height:1;margin-bottom:4px;text-transform:none;letter-spacing:0}
+#pago h2{font-size:40px;padding:0 6px}
+#pago .amt{display:inline-block;background:var(--ink);color:var(--cream);font-family:var(--head);font-weight:700;font-size:46px;line-height:1;padding:10px 26px 12px;border-radius:999px;transform:rotate(-2deg);box-shadow:0 5px 0 #3F1220;margin:10px 0 4px}
+#pago .amt small{display:block;font-family:var(--body);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--butter);margin-top:4px;font-weight:600}
+#pago .stk{position:absolute;right:10px;top:-22px;width:104px;height:104px;border-radius:50%;background:var(--butter);border:2.5px solid var(--ink);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(9deg);font-family:var(--head);font-weight:700;line-height:1;box-shadow:0 4px 0 rgba(63,18,32,.35)}
+#pago .stk b{font-size:38px}#pago .stk span{font-size:11px;letter-spacing:.04em;text-transform:uppercase}#pago .stk i{font-style:normal;font-size:12px;font-family:var(--body);margin-top:2px}
+#pago .dl{font-family:var(--body);font-size:15px;color:var(--ink);margin:2px 0 18px}
+#pago .tix{position:relative;background:#FFFDF5;border:2.5px solid var(--ink);border-radius:18px;padding:14px 16px;margin:0 0 14px;text-align:left}
+#pago .tix:before,#pago .tix:after{content:"";position:absolute;top:72px;width:18px;height:18px;background:var(--pink);border:2.5px solid var(--ink);border-radius:50%}
+#pago .tix:before{left:-11px;clip-path:inset(0 0 0 50%)}#pago .tix:after{right:-11px;clip-path:inset(0 50% 0 0)}
+#pago .who{font-family:var(--head);font-weight:700;font-size:26px;color:var(--ink);line-height:1}
+#pago .how{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--olive);font-weight:600;margin:2px 0 8px}
+#pago .val{display:flex;align-items:center;gap:8px;justify-content:space-between;border-top:2px dashed var(--mauve);padding-top:10px}
+#pago code{font-family:var(--body);font-weight:600;font-size:15px;color:var(--ink);word-break:break-all}
+#pago .cp{font-family:var(--head);font-weight:700;font-size:17px;background:var(--butter);color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:1px 14px;box-shadow:0 3px 0 #3F1220;cursor:pointer;white-space:nowrap;text-decoration:none}
+#pago .rate{font-size:14px;color:var(--ink);background:var(--butter);border-radius:14px;padding:9px 12px;margin:8px 0 0;line-height:1.4}
+#pago .done{margin-top:18px;border-top:2.5px dotted var(--ink);padding-top:16px}
+#pago .done h3{font-family:var(--head);font-size:32px;color:var(--ink);line-height:1;margin-bottom:4px}
+#pago .done>p{font-size:14px;margin-bottom:10px;color:var(--ink)}
+#pago form{text-align:left;margin-top:14px;display:none}#pago form.open{display:block}
+#pago label{display:block;font-family:var(--head);font-weight:700;font-size:19px;color:var(--ink);margin:10px 0 3px}
+#pago input[type=text],#pago input[type=date]{width:100%;background:#FFFDF5;border:2.5px solid var(--ink);border-radius:16px;padding:9px 14px;font-family:var(--body);font-size:16px;color:var(--ink)}
+#pago .opts{display:flex;gap:8px;flex-wrap:wrap}
+#pago .opts button{font-family:var(--head);font-weight:700;font-size:18px;background:#FFFDF5;color:var(--ink);border:2.5px solid var(--ink);border-radius:999px;padding:3px 16px;cursor:pointer}
+#pago .opts button.on{background:var(--ink);color:var(--cream);box-shadow:0 3px 0 #3F1220}
+#pago .hp{position:absolute;left:-9999px;opacity:0}
+#pago .msg{font-family:var(--head);font-weight:700;font-size:22px;color:var(--ink);margin-top:12px;text-align:center}
+#pago .send{display:block;margin:16px auto 0}
 </style>
 </head>
 <body>
@@ -551,6 +581,30 @@ main[hidden]{display:none}
     <p class="t" data-i="st_cost_p"></p>
   </section>
 
+  <section class="card" id="pago">
+    <div class="stk"><span data-i="pay_sa"></span><b>15</b><span data-i="pay_sm"></span><i>2027</i></div>
+    <p class="tag" data-i="pay_tag"></p>
+    <h2 data-i="pay_h"></h2>
+    <div class="amt"><span data-i="pay_amt"></span><small data-i="pay_per"></small></div>
+    <p class="dl" data-i="pay_dl"></p>
+    <div class="tix"><div class="who" data-i="pay_can"></div><div class="how">Interac e-Transfer</div><div class="val"><code>stjean.richard473@gmail.com</code><button class="cp" type="button" data-i="pay_cp"></button></div></div>
+    <div class="tix"><div class="who" data-i="pay_col"></div><div class="how">Bre-B</div><div class="val"><code>@ARQVALEGOMEZV01</code><button class="cp" type="button" data-i="pay_cp"></button></div><div class="rate" data-i="pay_rate"></div></div>
+    <div class="done">
+      <h3 data-i="pay_q"></h3><p data-i="pay_qp"></p>
+      <button class="btn" type="button" id="pg-open" data-i="pay_btn"></button>
+      <form id="pg-form" novalidate>
+        <label data-i="pay_n"></label><input type="text" name="name" autocomplete="name">
+        <label data-i="pay_f"></label><div class="opts"><button type="button" data-m="Canada e-Transfer" data-i="pay_fc"></button><button type="button" data-m="Colombia Bre-B" data-i="pay_fo"></button></div>
+        <label data-i="pay_d"></label><input type="date" name="date">
+        <label data-i="pay_a"></label><input type="text" name="amount">
+        <label data-i="pay_nt"></label><input type="text" name="note">
+        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn send" type="submit" data-i="pay_s"></button>
+        <div class="msg" id="pg-msg" role="status"></div>
+      </form>
+    </div>
+  </section>
+
   <section class="card apricot notice">
     <p class="tag" data-i="st_note_eb"></p>
     <div class="nrow"><div class="nico gold" aria-hidden="true">1</div><div><h3 data-i="st_g_h"></h3><p data-i="st_g_p"></p></div></div>
@@ -661,7 +715,7 @@ en:{
  quiz_eb:'Just for fun',quiz_h:'Road trip quiz',foot:'See you in the mountains.',
  copied:'Copied. Now paste it in WhatsApp.',copyfail:'Select the text above and copy it.',
  q_of:'Question',score:'You got',outof:'out of',again:'Play again',next:'Next',finish:'See my score',right:'Right!',wrong:'Not quite.',
- stay_loc_h:'Location',stay_eb:'Where we stay',stay_h:'Pur Lodging',stay_p:'Four mountain cabins on one property just outside Golden, so we all stay close together.',st_in:'Check in',st_in_d:'Thu, June 24',st_in_t:'Usually after 4 pm. We will confirm.',st_out:'Check out',st_out_d:'Sat, June 26',st_out_t:'Usually by 11 am. We will confirm.',st_cost_eb:'The cost',st_cost_h:'Pur Lodging is split between everyone',st_eq1:'Total',st_eq2:'Guests',st_eq3:'Your share',st_cost_p:'This only covers the Pur Lodging cabins in Golden. They are one shared booking, so the total cost is divided equally between all the guests staying there. We will share the exact amount once all replies are in.',st_note_eb:'Please read',st_g_h:'Golden: shared cabins',st_g_p:'Pur Lodging is for the Golden part of the trip only, June 24 to 26.',st_c_h:'Calgary: please book your own',st_c_p:'Nothing has been booked for Calgary. We encourage you to look for your own accommodation there, and the sooner the better.',stay_ph_h:'Take a look',stay_ph_p:'This is where we will spend the weekend.',st_swipe:'Swipe for more →',stay_loc_p:'About 10 minutes by car from downtown Golden and about 3 hours from Calgary. We will send the exact address closer to the date.',
+ stay_loc_h:'Location',stay_eb:'Where we stay',stay_h:'Pur Lodging',stay_p:'Four mountain cabins on one property just outside Golden, so we all stay close together.',st_in:'Check in',st_in_d:'Thu, June 24',st_in_t:'Usually after 4 pm. We will confirm.',st_out:'Check out',st_out_d:'Sat, June 26',st_out_t:'Usually by 11 am. We will confirm.',st_cost_eb:'The cost',st_cost_h:'Pur Lodging is split between everyone',st_eq1:'Total',st_eq2:'Guests',st_eq3:'Your share',st_cost_p:'This only covers the Pur Lodging cabins in Golden. They are one shared booking, so the total cost is divided equally between all the guests staying there.',pay_sa:'by',pay_sm:'Feb',pay_tag:'Time to pay!',pay_h:'Your share of the cabins',pay_amt:'$261.99 CAD',pay_per:'per person',pay_dl:'So we can confirm everything on time, please send it by February 15, 2027.',pay_can:'From Canada',pay_col:'From Colombia',pay_cp:'Copy',pay_rate:'In pesos, the amount depends on the exchange rate. Message us the day you plan to send it and we will tell you that day’s CAD to COP rate.',pay_q:'Already paid?',pay_qp:'Let us know so we can mark you as paid.',pay_btn:'I paid!',pay_n:'Your name',pay_f:'Where did you pay from?',pay_fc:'Canada',pay_fo:'Colombia',pay_d:'Date you sent it',pay_a:'Amount sent',pay_nt:'Note or reference (optional)',pay_s:'Send',st_note_eb:'Please read',st_g_h:'Golden: shared cabins',st_g_p:'Pur Lodging is for the Golden part of the trip only, June 24 to 26.',st_c_h:'Calgary: please book your own',st_c_p:'Nothing has been booked for Calgary. We encourage you to look for your own accommodation there, and the sooner the better.',stay_ph_h:'Take a look',stay_ph_p:'This is where we will spend the weekend.',st_swipe:'Swipe for more →',stay_loc_p:'About 10 minutes by car from downtown Golden and about 3 hours from Calgary. We will send the exact address closer to the date.',
  stay_map:'Open in Maps',stay_site:'Visit Pur Lodging',
  stay_rm_h:'Who sleeps where',stay_rm_p:'We will post the room list here once everyone has replied.',
  dress_eb:'Dress code',dress_h:'What to wear',dress_p:'Time to dress up! A long dress or a suit, in one of the colours below. It is outdoors in the mountains, so bring a warm layer. You will be in a lot of photos, so look great.',
@@ -689,7 +743,7 @@ es:{
  quiz_eb:'Para divertirnos',quiz_h:'Quiz del viaje',foot:'Nos vemos en las montañas.',
  copied:'Copiado. Ahora pégalo en WhatsApp.',copyfail:'Selecciona el texto de arriba y cópialo.',
  q_of:'Pregunta',score:'Acertaste',outof:'de',again:'Jugar otra vez',next:'Siguiente',finish:'Ver mi resultado',right:'¡Correcto!',wrong:'Casi.',
- stay_loc_h:'Ubicación',stay_eb:'Dónde nos quedamos',stay_h:'Pur Lodging',stay_p:'Cuatro cabañas de montaña en una misma propiedad, a las afueras de Golden, para estar todos cerca.',st_in:'Entrada',st_in_d:'Jue 24 de junio',st_in_t:'Normalmente después de las 4 pm. Confirmaremos.',st_out:'Salida',st_out_d:'Sáb 26 de junio',st_out_t:'Normalmente antes de las 11 am. Confirmaremos.',st_cost_eb:'El costo',st_cost_h:'Pur Lodging se divide entre todos',st_eq1:'Total',st_eq2:'Personas',st_eq3:'Tu parte',st_cost_p:'Esto solo cubre las cabañas de Pur Lodging en Golden. Son una sola reserva compartida, así que el costo total se divide en partes iguales entre todos los invitados que se quedan allí. Compartiremos el monto exacto cuando todos hayan confirmado.',st_note_eb:'Por favor lee',st_g_h:'Golden: cabañas compartidas',st_g_p:'Pur Lodging es solo para la parte del viaje en Golden, del 24 al 26 de junio.',st_c_h:'Calgary: reserva por tu cuenta',st_c_p:'No se ha reservado nada en Calgary. Te animamos a buscar tu propio alojamiento allá, y entre antes mejor.',stay_ph_h:'Echa un vistazo',stay_ph_p:'Aquí pasaremos el fin de semana.',st_swipe:'Desliza para ver más →',stay_loc_p:'A unos 10 minutos en carro del centro de Golden y a unas 3 horas de Calgary. Enviaremos la dirección exacta más cerca de la fecha.',
+ stay_loc_h:'Ubicación',stay_eb:'Dónde nos quedamos',stay_h:'Pur Lodging',stay_p:'Cuatro cabañas de montaña en una misma propiedad, a las afueras de Golden, para estar todos cerca.',st_in:'Entrada',st_in_d:'Jue 24 de junio',st_in_t:'Normalmente después de las 4 pm. Confirmaremos.',st_out:'Salida',st_out_d:'Sáb 26 de junio',st_out_t:'Normalmente antes de las 11 am. Confirmaremos.',st_cost_eb:'El costo',st_cost_h:'Pur Lodging se divide entre todos',st_eq1:'Total',st_eq2:'Personas',st_eq3:'Tu parte',st_cost_p:'Esto solo cubre las cabañas de Pur Lodging en Golden. Son una sola reserva compartida, así que el costo total se divide en partes iguales entre todos los invitados que se quedan allí.',pay_sa:'antes del',pay_sm:'feb',pay_tag:'¡Hora de pagar!',pay_h:'Tu parte de las cabañas',pay_amt:'$261,99 CAD',pay_per:'por persona',pay_dl:'Para que podamos confirmar todo a tiempo, envíalo antes del 15 de febrero de 2027.',pay_can:'Desde Canadá',pay_col:'Desde Colombia',pay_cp:'Copiar',pay_rate:'En pesos, el valor depende de la tasa de cambio. Escríbenos el día que vayas a enviarlo y te diremos la tasa de CAD a COP de ese día.',pay_q:'¿Ya pagaste?',pay_qp:'Avísanos para marcarte como pagado.',pay_btn:'¡Ya pagué!',pay_n:'Tu nombre',pay_f:'¿Desde dónde pagaste?',pay_fc:'Canadá',pay_fo:'Colombia',pay_d:'Fecha en que lo enviaste',pay_a:'Monto enviado',pay_nt:'Nota o referencia (opcional)',pay_s:'Enviar',st_note_eb:'Por favor lee',st_g_h:'Golden: cabañas compartidas',st_g_p:'Pur Lodging es solo para la parte del viaje en Golden, del 24 al 26 de junio.',st_c_h:'Calgary: reserva por tu cuenta',st_c_p:'No se ha reservado nada en Calgary. Te animamos a buscar tu propio alojamiento allá, y entre antes mejor.',stay_ph_h:'Echa un vistazo',stay_ph_p:'Aquí pasaremos el fin de semana.',st_swipe:'Desliza para ver más →',stay_loc_p:'A unos 10 minutos en carro del centro de Golden y a unas 3 horas de Calgary. Enviaremos la dirección exacta más cerca de la fecha.',
  stay_map:'Abrir en Mapas',stay_site:'Ver Pur Lodging',
  stay_rm_h:'Quién duerme dónde',stay_rm_p:'Publicaremos la lista de habitaciones aquí cuando todos hayan confirmado.',
  dress_eb:'Vestimenta',dress_h:'Qué ponerse',dress_p:'¡Hora de arreglarse! Vestido largo o traje, en uno de los colores de abajo. Es al aire libre en las montañas, así que lleva un abrigo. Saldrás en muchas fotos, así que luce increíble.',
@@ -1172,6 +1226,26 @@ renderAll();showPage();
  document.addEventListener('click',function(e){if(e.target.closest('.pg'))setTimeout(upd,80)});window.addEventListener('hashchange',function(){setTimeout(upd,80)});setTimeout(upd,200);
 })();
 
+})();
+</script>
+
+<script>
+(function(){
+var U='https://script.google.com/macros/s/AKfycbySlWDcorpTuaDqzJuEzLajeTH-ZrHChu6eFh1h79ersd6erO-5LG2h4Ue3V_UgJnrX/exec';
+var M={es:{cd:'¡Copiado!',ok:'¡Gracias! Te marcaremos como pagado.',er:'Ups, no se pudo enviar. Escríbenos por WhatsApp.',need:'Escribe tu nombre y elige desde dónde pagaste.',ph:'ej. $261,99 CAD o el monto en pesos'},en:{cd:'Copied!',ok:'Thank you! We will mark you as paid.',er:'Oops, that did not send. Message us on WhatsApp.',need:'Enter your name and choose where you paid from.',ph:'e.g. $261.99 CAD or the amount in pesos'}};
+var c=document.getElementById('pago');if(!c)return;
+function L(){return document.documentElement.lang==='en'?'en':'es'}
+var f=c.querySelector('#pg-form'),msg=c.querySelector('#pg-msg'),method='';
+function ph(){f.amount.placeholder=M[L()].ph}
+ph();new MutationObserver(ph).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+c.querySelectorAll('.cp').forEach(function(b){b.addEventListener('click',function(){var v=b.parentNode.querySelector('code').textContent,old=b.textContent;try{navigator.clipboard.writeText(v)}catch(e){}b.textContent=M[L()].cd;setTimeout(function(){b.textContent=old},1500)})});
+c.querySelector('#pg-open').addEventListener('click',function(){f.classList.toggle('open');if(!f.date.value)f.date.value=new Date().toISOString().slice(0,10)});
+f.querySelectorAll('.opts button').forEach(function(b){b.addEventListener('click',function(){method=b.getAttribute('data-m');f.querySelectorAll('.opts button').forEach(function(x){x.classList.toggle('on',x===b)})})});
+f.addEventListener('submit',function(e){e.preventDefault();var m=M[L()];
+if(!f.name.value.trim()||!method){msg.textContent=m.need;return}
+var body=new URLSearchParams({name:f.name.value,method:method,date:f.date.value,amount:f.amount.value,note:f.note.value,website:f.website.value});
+var btn=f.querySelector('.send');btn.disabled=true;
+fetch(U,{method:'POST',mode:'no-cors',body:body}).then(function(){msg.textContent=m.ok;f.reset();method='';f.querySelectorAll('.opts button').forEach(function(x){x.classList.remove('on')})}).catch(function(){msg.textContent=m.er}).then(function(){btn.disabled=false})});
 })();
 </script>
 </body>
